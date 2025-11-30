@@ -1,0 +1,313 @@
+/* CSS Custom Properties for Color Themes */
+:root {
+    /* Pomodoro Mode */
+    --pomodoro-bg: #ba4949;
+    --pomodoro-bg-dark: #a03939;
+    
+    /* Short Break Mode */
+    --short-break-bg: #38858a;
+    --short-break-bg-dark: #2a6a6e;
+    
+    /* Long Break Mode */
+    --long-break-bg: #397097;
+    --long-break-bg-dark: #2d5a7a;
+    
+    /* UI Elements */
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.8);
+    --button-bg: rgba(255, 255, 255, 0.2);
+    --button-hover: rgba(255, 255, 255, 0.3);
+    --input-bg: rgba(255, 255, 255, 0.1);
+    
+    /* Current theme (default to Pomodoro) */
+    --current-bg: var(--pomodoro-bg);
+    --current-bg-dark: var(--pomodoro-bg-dark);
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: var(--current-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.5s ease;
+    padding: 20px;
+}
+
+/* Main Container */
+.container {
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+}
+
+/* Mode Buttons */
+.mode-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.mode-btn {
+    background-color: transparent;
+    border: 2px solid transparent;
+    color: var(--text-primary);
+    padding: 8px 16px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.mode-btn:hover {
+    background-color: var(--button-hover);
+}
+
+.mode-btn:focus {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+}
+
+.mode-btn.active {
+    background-color: var(--current-bg-dark);
+}
+
+/* Timer Section */
+.timer-section {
+    margin-bottom: 50px;
+}
+
+.timer-display {
+    font-size: 120px;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 30px;
+    line-height: 1;
+}
+
+/* Timer Controls */
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.control-btn {
+    background-color: var(--text-primary);
+    color: var(--current-bg);
+    border: none;
+    padding: 15px 50px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: transform 0.1s ease, opacity 0.2s ease;
+}
+
+.control-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+}
+
+.control-btn:focus {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 4px;
+}
+
+/* Session Counter */
+.session-counter {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 10px;
+}
+
+.session-counter::before {
+    content: '#';
+}
+
+/* Tasks Section */
+.tasks-section {
+    background-color: var(--button-bg);
+    border-radius: 8px;
+    padding: 25px;
+    backdrop-filter: blur(10px);
+}
+
+.tasks-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* Task Form */
+.task-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.task-input {
+    flex: 1;
+    background-color: var(--input-bg);
+    border: 2px solid transparent;
+    color: var(--text-primary);
+    padding: 12px 15px;
+    font-size: 16px;
+    border-radius: 4px;
+    outline: none;
+}
+
+.task-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.task-input:focus {
+    border-color: var(--text-primary);
+}
+
+.add-task-btn {
+    background-color: var(--text-primary);
+    color: var(--current-bg);
+    border: none;
+    width: 45px;
+    height: 45px;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: opacity 0.2s ease;
+}
+
+.add-task-btn:hover {
+    opacity: 0.9;
+}
+
+.add-task-btn:focus {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+}
+
+/* Task List */
+.task-list {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 15px;
+    min-height: 50px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 8px;
+    background-color: var(--input-bg);
+    border-radius: 4px;
+    font-size: 18px;
+}
+
+.task-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.task-text {
+    flex: 1;
+    word-break: break-word;
+}
+
+.task-delete-btn {
+    background-color: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.2s ease;
+}
+
+.task-delete-btn:hover {
+    color: var(--text-primary);
+}
+
+.empty-state {
+    color: var(--text-secondary);
+    font-size: 16px;
+    padding: 20px;
+    font-style: italic;
+}
+
+/* Clear All Button */
+.clear-all-btn {
+    background-color: transparent;
+    border: 2px solid var(--text-secondary);
+    color: var(--text-secondary);
+    padding: 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.clear-all-btn:hover {
+    border-color: var(--text-primary);
+    color: var(--text-primary);
+}
+
+.clear-all-btn:focus {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .timer-display {
+        font-size: 80px;
+    }
+    
+    .control-btn {
+        padding: 12px 35px;
+        font-size: 16px;
+    }
+    
+    .mode-btn {
+        font-size: 14px;
+        padding: 6px 12px;
+    }
+    
+    .tasks-section {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 400px) {
+    .timer-display {
+        font-size: 60px;
+    }
+    
+    .timer-controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .control-btn {
+        width: 100%;
+    }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Mode Selection Buttons -->
+        <div class="mode-buttons">
+            <button class="mode-btn active" data-mode="pomodoro" aria-label="Pomodoro mode">Pomodoro</button>
+            <button class="mode-btn" data-mode="shortBreak" aria-label="Short break mode">Short Break</button>
+            <button class="mode-btn" data-mode="longBreak" aria-label="Long break mode">Long Break</button>
+        </div>
+
+        <!-- Timer Display -->
+        <div class="timer-section">
+            <div class="timer-display" id="timerDisplay" aria-live="polite" role="timer">25:00</div>
+            
+            <!-- Timer Controls -->
+            <div class="timer-controls">
+                <button class="control-btn start-btn" id="startBtn" aria-label="Start timer">START</button>
+                <button class="control-btn reset-btn" id="resetBtn" aria-label="Reset timer">RESET</button>
+            </div>
+
+            <!-- Session Counter -->
+            <div class="session-counter" aria-live="polite">
+                <span id="sessionCount">0</span>
+            </div>
+        </div>
+
+        <!-- Task Management Section -->
+        <div class="tasks-section">
+            <h2 class="tasks-title">Tasks</h2>
+            
+            <!-- Task Input Form -->
+            <form class="task-form" id="taskForm">
+                <input 
+                    type="text" 
+                    class="task-input" 
+                    id="taskInput" 
+                    placeholder="What are you working on?"
+                    aria-label="Task description"
+                    autocomplete="off"
+                >
+                <button type="submit" class="add-task-btn" aria-label="Add task">+</button>
+            </form>
+
+            <!-- Task List -->
+            <ul class="task-list" id="taskList" role="list">
+                <!-- Tasks will be dynamically inserted here -->
+            </ul>
+
+            <!-- Clear All Button -->
+            <button class="clear-all-btn" id="clearAllBtn">Clear All Tasks</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
